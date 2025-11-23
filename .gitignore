@@ -1,0 +1,17 @@
+# Verilator artifacts
+sim/verilator/obj_dir/
+sim/verilator/*.o
+sim/verilator/*.d
+sim/verilator/Vibex_top_wrapper
+sim/verilator/sim.vcd
+
+# Software artifacts
+sw/*.o
+sw/*.elf
+sw/*.bin
+sw/*.hex
+
+# Temporary files
+*.swp
+*~
+.DS_Store
