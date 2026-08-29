@@ -18,7 +18,9 @@ module icg_controller (
   // Latch to prevent glitches (standard ICG cell behavior)
   // In a real ASIC, this would be a specific standard cell (e.g., CGLP)
   always_latch begin
-    if (!clk_i) begin
+    if (!rst_ni) begin
+      clk_en_latch <= 1'b1;
+    end else if (!clk_i) begin
       clk_en_latch <= clk_en;
     end
   end

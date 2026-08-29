@@ -17,4 +17,59 @@ This project aims to implement a low-power RISC-V processor system featuring:
 - `docs/`: Documentation and specifications.
 
 ## Getting Started
-(Instructions to be added as the environment is built)
+There are two bring-up paths:
+
+1.  **Custom low-power block smoke test:** runs today without external dependencies.
+2.  **Full Ibex wrapper simulation:** intended for a repository checkout that also vendors the lowRISC Ibex RTL under `rtl/core/ibex`.
+
+### Run The Custom Block Smoke Test
+
+Install Icarus Verilog, then run:
+
+```sh
+cd sim/smoke
+make test
+```
+
+Expected output:
+
+```text
+tb_power_blocks passed
+```
+
+This verifies:
+
+- PMU memory-mapped writes and readback.
+- Voltage regulator transition and stable signaling.
+- Clock gating behavior during sleep and wake requests.
+
+### Full Ibex Simulation
+
+The Verilator flow in `sim/verilator` expects the Ibex source tree at:
+
+```text
+rtl/core/ibex
+```
+
+After adding that dependency and building `sw/simple_test.bin`, run:
+
+```sh
+cd sim/verilator
+make run
+```
+
+## Memory Map
+
+The PMU is mapped at `0x8000_0000`.
+
+| Offset | Register | Access | Description |
+| --- | --- | --- | --- |
+| `0x00` | FE control | RW | Front-end voltage/frequency performance level. |
+| `0x04` | EX control | RW | Execute-stage voltage/frequency performance level. |
+| `0x08` | LSU control | RW | Load-store voltage/frequency performance level. |
+
+Performance levels use `2'b00` for low, `2'b01` for nominal, and `2'b10` for high.
+
+## Current Status
+
+The custom PMU, regulator, ICG, and CDC FIFO blocks are self-contained RTL. `rtl/top/ibex_top_wrapper.sv` documents the intended Ibex integration and requires the external Ibex dependency for full-system simulation.

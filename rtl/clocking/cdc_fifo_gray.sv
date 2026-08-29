@@ -1,6 +1,6 @@
 module cdc_fifo_gray #(
-  parameter int WIDTH = 32,
-  parameter int LOG_DEPTH = 3
+  parameter integer WIDTH = 32,
+  parameter integer LOG_DEPTH = 3
 ) (
   input  logic             src_rst_ni,
   input  logic             src_clk_i,
@@ -18,8 +18,8 @@ module cdc_fifo_gray #(
   localparam int DEPTH = 1 << LOG_DEPTH;
 
   // Pointers
-  logic [LOG_DEPTH:0] wptr_bin, wptr_gray, wptr_gray_sync, wptr_bin_sync;
-  logic [LOG_DEPTH:0] rptr_bin, rptr_gray, rptr_gray_sync, rptr_bin_sync;
+  logic [LOG_DEPTH:0] wptr_bin, wptr_gray, wptr_gray_sync;
+  logic [LOG_DEPTH:0] rptr_bin, rptr_gray, rptr_gray_sync;
 
   // Memory
   logic [WIDTH-1:0] mem [DEPTH];
@@ -53,8 +53,6 @@ module cdc_fifo_gray #(
     .q_o   (rptr_gray_sync)
   );
 
-  assign rptr_bin_sync = gray2bin(rptr_gray_sync);
-  
   // Full condition: Next write pointer (gray) == Synchronized read pointer (gray)
   // Actually simpler check in binary: (wptr + 1) == rptr (but MSB inverted for full wrap)
   // Standard full check: MSB !=, 2nd MSB !=, rest ==
@@ -104,6 +102,29 @@ module cdc_fifo_gray #(
     end else if (dst_ready_i && !empty) begin
       rptr_bin  <= rptr_bin + 1;
       rptr_gray <= bin2gray(rptr_bin + 1);
+    end
+  end
+
+endmodule
+
+module prim_flop_2sync #(
+  parameter integer Width = 1
+) (
+  input  logic             clk_i,
+  input  logic             rst_ni,
+  input  logic [Width-1:0] d_i,
+  output logic [Width-1:0] q_o
+);
+
+  logic [Width-1:0] sync_q;
+
+  always_ff @(posedge clk_i or negedge rst_ni) begin
+    if (!rst_ni) begin
+      sync_q <= '0;
+      q_o    <= '0;
+    end else begin
+      sync_q <= d_i;
+      q_o    <= sync_q;
     end
   end
 

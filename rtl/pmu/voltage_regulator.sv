@@ -1,5 +1,5 @@
 module voltage_regulator #(
-  parameter int unsigned TRANSITION_DELAY = 10
+  parameter integer TRANSITION_DELAY = 10
 ) (
   input  logic       clk_i,
   input  logic       rst_ni,
