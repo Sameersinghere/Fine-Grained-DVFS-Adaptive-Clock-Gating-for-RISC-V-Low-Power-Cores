@@ -73,3 +73,9 @@ Performance levels use `2'b00` for low, `2'b01` for nominal, and `2'b10` for hig
 ## Current Status
 
 The custom PMU, regulator, ICG, and CDC FIFO blocks are self-contained RTL. `rtl/top/ibex_top_wrapper.sv` documents the intended Ibex integration and requires the external Ibex dependency for full-system simulation.
+
+## OpenROAD Flow
+
+OpenROAD is used for ASIC-style synthesis, placement, routing, timing, area, and power reports. It is not a replacement for RTL functional simulation.
+
+An OpenROAD-flow-scripts configuration is provided under `openroad/` for `dvfs_demo_top`, which avoids the external Ibex dependency and focuses on the project-owned low-power RTL. See `openroad/README.md` for the Sky130 command line.
