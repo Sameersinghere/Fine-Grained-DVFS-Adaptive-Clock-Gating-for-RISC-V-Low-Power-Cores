@@ -17,7 +17,10 @@ docker pull openroad/orfs:latest
 From the `flow` directory of OpenROAD-flow-scripts:
 
 ```sh
-make DESIGN_CONFIG=/absolute/path/to/Fine-Grained-DVFS-Adaptive-Clock-Gating-for-RISC-V-Low-Power-Cores/openroad/sky130hd/dvfs_demo_top/config.mk
+make DESIGN_CONFIG=/absolute/path/to/Fine-Grained-DVFS-Adaptive-Clock-Gating-for-RISC-V-Low-Power-Cores/openroad/sky130hd/dvfs_demo_top/config.mk \
+  OPENROAD_EXE=/path/to/openroad \
+  YOSYS_EXE=/path/to/yosys \
+  PYTHON_EXE=/path/to/python3 final
 ```
 
 The design uses:
@@ -26,6 +29,28 @@ The design uses:
 - Top module: `dvfs_demo_top`
 - Clock: `clk_i`
 - Target period: 20 ns
+
+## Local Sky130 Run Summary
+
+The `dvfs_demo_top` design was run through OpenROAD-flow-scripts on Sky130HD through detailed routing and final OpenROAD reporting.
+
+| Metric | Result |
+| --- | ---: |
+| Synthesized area | 2744 um^2 |
+| Final design area | 3193 um^2 |
+| Final utilization | 36% |
+| Minimum clock period | 7.40 ns |
+| Estimated Fmax | 135.16 MHz |
+| Worst negative slack | 0.00 ns |
+| Total negative slack | 0.00 ns |
+| Setup violations | 0 |
+| Hold violations | 0 |
+| Detailed-route violations | 0 |
+| Antenna violations | 0 |
+| Estimated total power | 0.55 mW |
+| Worst VDD IR drop | 0.092 mV |
+
+Generated OpenROAD artifacts included final ODB, DEF, SPEF, SDC, and gate-level Verilog. GDS merge/DRC/LVS require a working command-line KLayout installation.
 
 ## Functional Smoke Test
 

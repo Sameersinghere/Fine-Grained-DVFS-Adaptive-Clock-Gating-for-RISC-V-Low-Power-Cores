@@ -16,5 +16,3 @@ export CORE_UTILIZATION = 30
 export CORE_ASPECT_RATIO = 1
 export CORE_MARGIN = 2
 export PLACE_DENSITY = 0.50
-
-export SYNTH_HDL_FRONTEND = slang
