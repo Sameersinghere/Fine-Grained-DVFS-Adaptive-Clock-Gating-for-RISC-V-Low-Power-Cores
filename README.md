@@ -91,6 +91,8 @@ OpenROAD is used for ASIC-style synthesis, placement, routing, timing, area, and
 
 An OpenROAD-flow-scripts configuration is provided under `openroad/` for `dvfs_demo_top`, which avoids the external Ibex dependency and focuses on the project-owned low-power RTL. See `openroad/README.md` for the Sky130 command line.
 
+Final report: [`docs/rtl_to_gds_final_report.pdf`](docs/rtl_to_gds_final_report.pdf)
+
 Final Sky130HD GDS layout screenshot:
 
 ![DVFS demo top GDS layout](openroad/results/dvfs_demo_top_gds.png)
