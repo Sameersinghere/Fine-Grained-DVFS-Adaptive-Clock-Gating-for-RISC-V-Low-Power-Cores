@@ -23,6 +23,7 @@ Design: `dvfs_demo_top`
 
 | File | Purpose |
 | --- | --- |
+| `tb_power_blocks_waveform.png` | Simulation waveform showing PMU request, voltage settling, sleep, wake, and gated clock behavior. |
 | `dvfs_demo_top_gds.png` | Rendered screenshot of the final GDS layout. |
 | `reports/synth_stat.txt` | Yosys synthesis area/cell summary. |
 | `reports/synth_check.txt` | Yosys structural check output. |

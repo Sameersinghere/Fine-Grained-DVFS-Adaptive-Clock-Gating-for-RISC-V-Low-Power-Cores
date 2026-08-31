@@ -44,6 +44,10 @@ make waveforms
 gtkwave build/tb_power_blocks.vcd
 ```
 
+Example DVFS/clock-gating waveform:
+
+![DVFS PMU and clock-gating waveform](openroad/results/tb_power_blocks_waveform.png)
+
 This verifies:
 
 - PMU memory-mapped writes and readback.
