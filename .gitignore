@@ -1,4 +1,5 @@
 # Verilator artifacts
+sim/smoke/build/
 sim/verilator/obj_dir/
 sim/verilator/*.o
 sim/verilator/*.d

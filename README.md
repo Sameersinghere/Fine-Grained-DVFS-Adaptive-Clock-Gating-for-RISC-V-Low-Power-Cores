@@ -37,6 +37,13 @@ Expected output:
 tb_power_blocks passed
 ```
 
+The smoke test also generates a GTKWave-compatible waveform file:
+
+```sh
+make waveforms
+gtkwave build/tb_power_blocks.vcd
+```
+
 This verifies:
 
 - PMU memory-mapped writes and readback.
@@ -79,3 +86,7 @@ The custom PMU, regulator, ICG, and CDC FIFO blocks are self-contained RTL. `rtl
 OpenROAD is used for ASIC-style synthesis, placement, routing, timing, area, and power reports. It is not a replacement for RTL functional simulation.
 
 An OpenROAD-flow-scripts configuration is provided under `openroad/` for `dvfs_demo_top`, which avoids the external Ibex dependency and focuses on the project-owned low-power RTL. See `openroad/README.md` for the Sky130 command line.
+
+Final Sky130HD GDS layout screenshot:
+
+![DVFS demo top GDS layout](openroad/results/dvfs_demo_top_gds.png)

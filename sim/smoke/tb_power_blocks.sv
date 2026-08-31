@@ -34,6 +34,11 @@ module tb_power_blocks;
   initial clk = 1'b0;
   always #5 clk = ~clk;
 
+  initial begin
+    $dumpfile("build/tb_power_blocks.vcd");
+    $dumpvars(0, tb_power_blocks);
+  end
+
   task pmu_write;
     input [31:0] a;
     input [31:0] d;

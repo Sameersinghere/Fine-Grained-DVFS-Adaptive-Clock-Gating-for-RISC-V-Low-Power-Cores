@@ -9,10 +9,14 @@ SOURCES = \
 	$(RTL)/clocking/cdc_fifo_gray.sv \
 	$(RTL)/top/dvfs_demo_top.sv
 
-.PHONY: test clean
+.PHONY: test waveforms clean
 
 test: build/tb_power_blocks.vvp
 	$(VVP) build/tb_power_blocks.vvp
+
+waveforms: test
+	@echo "Waveforms:"
+	@echo "  build/tb_power_blocks.vcd"
 
 build:
 	mkdir -p build
