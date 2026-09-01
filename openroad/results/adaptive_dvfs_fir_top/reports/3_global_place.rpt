@@ -1,0 +1,339 @@
+
+==========================================================================
+global place report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+global place report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+global place report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 3.84
+
+==========================================================================
+global place report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 9.31 fmax = 107.43
+
+==========================================================================
+global place report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: rst_ni (input port clocked by core_clock)
+Endpoint: u_vreg_fir.timer_q[26]$_DFFE_PN0P_
+          (removal check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+     1    0.01    0.00    0.00    4.00 ^ rst_ni (in)
+                                         rst_ni (net)
+                  0.00    0.00    4.00 ^ input1/A (sky130_fd_sc_hd__buf_6)
+    34    0.17    0.34    0.29    4.29 ^ input1/X (sky130_fd_sc_hd__buf_6)
+                                         net1 (net)
+                  0.34    0.00    4.29 ^ u_vreg_fir.timer_q[26]$_DFFE_PN0P_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  4.29   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ u_vreg_fir.timer_q[26]$_DFFE_PN0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                          0.39    0.39   library removal time
+                                  0.39   data required time
+-----------------------------------------------------------------------------
+                                  0.39   data required time
+                                 -4.29   data arrival time
+-----------------------------------------------------------------------------
+                                  3.90   slack (MET)
+
+
+Startpoint: rst_ni (input port clocked by core_clock)
+Endpoint: _1354_ (rising clock gating-check end-point clocked by core_clock)
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 v input external delay
+     1    0.01    0.00    0.00    4.00 v rst_ni (in)
+                                         rst_ni (net)
+                  0.00    0.00    4.00 v input1/A (sky130_fd_sc_hd__buf_6)
+    34    0.17    0.15    0.20    4.20 v input1/X (sky130_fd_sc_hd__buf_6)
+                                         net1 (net)
+                  0.15    0.01    4.21 v place81/A (sky130_fd_sc_hd__buf_4)
+    64    0.34    0.39    0.46    4.67 v place81/X (sky130_fd_sc_hd__buf_4)
+                                         net79 (net)
+                  0.39    0.01    4.69 v _1354_/B (sky130_fd_sc_hd__and2_1)
+                                  4.69   data arrival time
+
+                  0.00   10.00   10.00   clock core_clock (fall edge)
+                          0.00   10.00   clock network delay (ideal)
+                          0.00   10.00   clock reconvergence pessimism
+                                 10.00 v _1354_/A (sky130_fd_sc_hd__and2_1)
+                          0.00   10.00   clock gating hold time
+                                 10.00   data required time
+-----------------------------------------------------------------------------
+                                 10.00   data required time
+                                 -4.69   data arrival time
+-----------------------------------------------------------------------------
+                                 -5.31   slack (VIOLATED)
+
+
+Startpoint: u_workload_monitor.perf_level_q[0]$_DFFE_PN1N_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_vreg_fir.target_level_q[0]$_DFFE_PN1P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ u_workload_monitor.perf_level_q[0]$_DFFE_PN1N_/CLK (sky130_fd_sc_hd__dfstp_2)
+     5    0.02    0.05    0.37    0.37 v u_workload_monitor.perf_level_q[0]$_DFFE_PN1N_/Q (sky130_fd_sc_hd__dfstp_2)
+                                         net29 (net)
+                  0.05    0.00    0.37 v u_vreg_fir.target_level_q[0]$_DFFE_PN1P_/D (sky130_fd_sc_hd__dfstp_2)
+                                  0.37   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ u_vreg_fir.target_level_q[0]$_DFFE_PN1P_/CLK (sky130_fd_sc_hd__dfstp_2)
+                         -0.02   -0.02   library hold time
+                                 -0.02   data required time
+-----------------------------------------------------------------------------
+                                 -0.02   data required time
+                                 -0.37   data arrival time
+-----------------------------------------------------------------------------
+                                  0.39   slack (MET)
+
+
+
+==========================================================================
+global place report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: rst_ni (input port clocked by core_clock)
+Endpoint: u_fir.delay_q[1][13]$_DFFE_PN0P_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+     1    0.01    0.00    0.00    4.00 ^ rst_ni (in)
+                                         rst_ni (net)
+                  0.00    0.00    4.00 ^ input1/A (sky130_fd_sc_hd__buf_6)
+    34    0.17    0.34    0.29    4.29 ^ input1/X (sky130_fd_sc_hd__buf_6)
+                                         net1 (net)
+                  0.34    0.01    4.31 ^ place81/A (sky130_fd_sc_hd__buf_4)
+    64    0.34    0.91    0.79    5.10 ^ place81/X (sky130_fd_sc_hd__buf_4)
+                                         net79 (net)
+                  0.91    0.03    5.13 ^ u_fir.delay_q[1][13]$_DFFE_PN0P_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  5.13   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ u_fir.delay_q[1][13]$_DFFE_PN0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.01   19.99   library recovery time
+                                 19.99   data required time
+-----------------------------------------------------------------------------
+                                 19.99   data required time
+                                 -5.13   data arrival time
+-----------------------------------------------------------------------------
+                                 14.86   slack (MET)
+
+
+Startpoint: u_fir_icg.clk_en_latch$_DLATCH_N_
+            (negative level-sensitive latch clocked by core_clock)
+Endpoint: _1353_ (rising clock gating-check end-point clocked by core_clock)
+Path Group: gated clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00   10.00   10.00   clock core_clock (fall edge)
+                          0.00   10.00   clock network delay (ideal)
+                  0.00    0.00   10.00 v u_fir_icg.clk_en_latch$_DLATCH_N_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+     1    0.00    0.04    0.37   10.37 ^ u_fir_icg.clk_en_latch$_DLATCH_N_/Q (sky130_fd_sc_hd__dlxtn_1)
+                                         u_fir_icg.clk_en_latch (net)
+                  0.04    0.00   10.37 ^ _1353_/B (sky130_fd_sc_hd__and2_1)
+                                 10.37   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ _1353_/A (sky130_fd_sc_hd__and2_1)
+                          0.00   20.00   clock gating setup time
+                                 20.00   data required time
+-----------------------------------------------------------------------------
+                                 20.00   data required time
+                                -10.37   data arrival time
+-----------------------------------------------------------------------------
+                                  9.63   slack (MET)
+
+
+Startpoint: u_fir_icg.clk_en_latch$_DLATCH_N_
+            (negative level-sensitive latch clocked by core_clock)
+Endpoint: gated_clk_o (output port clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00   10.00   10.00   clock core_clock (fall edge)
+                          0.00   10.00   clock network delay (ideal)
+                  0.00    0.00   10.00 v u_fir_icg.clk_en_latch$_DLATCH_N_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+     1    0.00    0.04    0.37   10.37 ^ u_fir_icg.clk_en_latch$_DLATCH_N_/Q (sky130_fd_sc_hd__dlxtn_1)
+                                         u_fir_icg.clk_en_latch (net)
+                  0.04    0.00   10.37 ^ _1353_/B (sky130_fd_sc_hd__and2_1)
+    84    0.16    1.50    1.13   11.50 ^ _1353_/X (sky130_fd_sc_hd__and2_1)
+                                         net32 (net)
+                  1.50    0.00   11.50 ^ output32/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+     1    0.00    0.02    0.66   12.16 ^ output32/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                                         gated_clk_o (net)
+                  0.02    0.00   12.16 ^ gated_clk_o (out)
+                                 12.16   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                         -4.00   16.00   output external delay
+                                 16.00   data required time
+-----------------------------------------------------------------------------
+                                 16.00   data required time
+                                -12.16   data arrival time
+-----------------------------------------------------------------------------
+                                  3.84   slack (MET)
+
+
+
+==========================================================================
+global place report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: rst_ni (input port clocked by core_clock)
+Endpoint: u_fir.delay_q[1][13]$_DFFE_PN0P_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+     1    0.01    0.00    0.00    4.00 ^ rst_ni (in)
+                                         rst_ni (net)
+                  0.00    0.00    4.00 ^ input1/A (sky130_fd_sc_hd__buf_6)
+    34    0.17    0.34    0.29    4.29 ^ input1/X (sky130_fd_sc_hd__buf_6)
+                                         net1 (net)
+                  0.34    0.01    4.31 ^ place81/A (sky130_fd_sc_hd__buf_4)
+    64    0.34    0.91    0.79    5.10 ^ place81/X (sky130_fd_sc_hd__buf_4)
+                                         net79 (net)
+                  0.91    0.03    5.13 ^ u_fir.delay_q[1][13]$_DFFE_PN0P_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+                                  5.13   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ u_fir.delay_q[1][13]$_DFFE_PN0P_/CLK (sky130_fd_sc_hd__dfrtp_1)
+                         -0.01   19.99   library recovery time
+                                 19.99   data required time
+-----------------------------------------------------------------------------
+                                 19.99   data required time
+                                 -5.13   data arrival time
+-----------------------------------------------------------------------------
+                                 14.86   slack (MET)
+
+
+Startpoint: u_fir_icg.clk_en_latch$_DLATCH_N_
+            (negative level-sensitive latch clocked by core_clock)
+Endpoint: _1353_ (rising clock gating-check end-point clocked by core_clock)
+Path Group: gated clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00   10.00   10.00   clock core_clock (fall edge)
+                          0.00   10.00   clock network delay (ideal)
+                  0.00    0.00   10.00 v u_fir_icg.clk_en_latch$_DLATCH_N_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+     1    0.00    0.04    0.37   10.37 ^ u_fir_icg.clk_en_latch$_DLATCH_N_/Q (sky130_fd_sc_hd__dlxtn_1)
+                                         u_fir_icg.clk_en_latch (net)
+                  0.04    0.00   10.37 ^ _1353_/B (sky130_fd_sc_hd__and2_1)
+                                 10.37   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ _1353_/A (sky130_fd_sc_hd__and2_1)
+                          0.00   20.00   clock gating setup time
+                                 20.00   data required time
+-----------------------------------------------------------------------------
+                                 20.00   data required time
+                                -10.37   data arrival time
+-----------------------------------------------------------------------------
+                                  9.63   slack (MET)
+
+
+Startpoint: u_fir_icg.clk_en_latch$_DLATCH_N_
+            (negative level-sensitive latch clocked by core_clock)
+Endpoint: gated_clk_o (output port clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00   10.00   10.00   clock core_clock (fall edge)
+                          0.00   10.00   clock network delay (ideal)
+                  0.00    0.00   10.00 v u_fir_icg.clk_en_latch$_DLATCH_N_/GATE_N (sky130_fd_sc_hd__dlxtn_1)
+     1    0.00    0.04    0.37   10.37 ^ u_fir_icg.clk_en_latch$_DLATCH_N_/Q (sky130_fd_sc_hd__dlxtn_1)
+                                         u_fir_icg.clk_en_latch (net)
+                  0.04    0.00   10.37 ^ _1353_/B (sky130_fd_sc_hd__and2_1)
+    84    0.16    1.50    1.13   11.50 ^ _1353_/X (sky130_fd_sc_hd__and2_1)
+                                         net32 (net)
+                  1.50    0.00   11.50 ^ output32/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+     1    0.00    0.02    0.66   12.16 ^ output32/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                                         gated_clk_o (net)
+                  0.02    0.00   12.16 ^ gated_clk_o (out)
+                                 12.16   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                         -4.00   16.00   output external delay
+                                 16.00   data required time
+-----------------------------------------------------------------------------
+                                 16.00   data required time
+                                -12.16   data arrival time
+-----------------------------------------------------------------------------
+                                  3.84   slack (MET)
+
+
+
+==========================================================================
+global place report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.70e-04   6.41e-05   1.71e-09   4.34e-04  27.7%
+Combinational          5.13e-04   5.87e-04   2.47e-09   1.10e-03  70.3%
+Clock                  4.49e-06   2.57e-05   8.89e-12   3.02e-05   1.9%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  8.87e-04   6.77e-04   4.19e-09   1.56e-03 100.0%
+                          56.7%      43.3%       0.0%

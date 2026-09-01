@@ -1,8 +1,10 @@
 # OpenROAD Physical Design Flow
 
-This directory contains an out-of-tree OpenROAD-flow-scripts setup for the custom DVFS/clock-gating blocks.
+This directory contains out-of-tree OpenROAD-flow-scripts setups for the custom DVFS/clock-gating blocks.
 
 The full `ibex_top_wrapper` depends on an external Ibex checkout, so the OpenROAD target here uses `dvfs_demo_top`, which exercises the project-owned PMU, voltage regulator, and clock-gating RTL without requiring the full core dependency.
+
+The upgraded target is `adaptive_dvfs_fir_top`, which integrates a streaming FIR workload, activity monitor, automatic DVFS policy, voltage regulation, and clock gating.
 
 ## Prerequisites
 
@@ -23,10 +25,19 @@ make DESIGN_CONFIG=/absolute/path/to/Fine-Grained-DVFS-Adaptive-Clock-Gating-for
   PYTHON_EXE=/path/to/python3 final
 ```
 
+For the upgraded adaptive target:
+
+```sh
+make DESIGN_CONFIG=/absolute/path/to/Fine-Grained-DVFS-Adaptive-Clock-Gating-for-RISC-V-Low-Power-Cores/openroad/sky130hd/adaptive_dvfs_fir_top/config.mk \
+  OPENROAD_EXE=/path/to/openroad \
+  YOSYS_EXE=/path/to/yosys \
+  PYTHON_EXE=/path/to/python3 final
+```
+
 The design uses:
 
 - Platform: `sky130hd`
-- Top module: `dvfs_demo_top`
+- Top modules: `dvfs_demo_top`, `adaptive_dvfs_fir_top`
 - Clock: `clk_i`
 - Target period: 20 ns
 
@@ -35,6 +46,8 @@ The design uses:
 The `dvfs_demo_top` design was run through OpenROAD-flow-scripts on Sky130HD through detailed routing and final OpenROAD reporting.
 
 The committed result summary, report snapshots, and final GDS screenshot are under `openroad/results/`.
+
+The upgraded `adaptive_dvfs_fir_top` result summary is under `openroad/results/adaptive_dvfs_fir_top/`.
 
 | Metric | Result |
 | --- | ---: |
